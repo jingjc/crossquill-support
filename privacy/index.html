@@ -11,7 +11,7 @@
 <header class="top"><a class="brand" href="../">CrossQuill</a><nav><a href="../support/">Support</a><a href="../privacy/" aria-current="page">Privacy Policy</a><a href="../privacy/zh-hans/" lang="zh-Hans">简体中文</a></nav></header>
 <main>
 <h1>CrossQuill — Privacy Policy</h1>
-<p class="meta">Effective date: 2026-11-16　Last updated: 2026-11-16</p>
+<p class="meta">Effective date: 2026-12-03　Last updated: 2026-12-03</p>
 <p>This policy explains how the App's developer (the seller shown on its App Store page) ("we") handles information in the CrossQuill apps for Mac and iPhone (the "App"). The App is a client: you use your own API keys and connect directly from your device to the AI model providers you choose. <strong>We do not operate any server that receives your chats, keys or usage data.</strong></p>
 <nav class="card toc"><ul>
 <li><a href="#s1">1. What we do not collect</a></li>
@@ -51,7 +51,7 @@
 <p><strong>Database master key:</strong></p>
 <ul>
 <li><strong>Mac:</strong> a random 256-bit master key is held by the macOS keychain. The item is not synced via iCloud Keychain and is read without an authentication prompt. If the keychain is unavailable the App stops opening data; it never falls back to plaintext, switches keys or rebuilds an existing database. The Mac App has no separate app password; everyday access relies on your macOS login session.</li>
-<li><strong>iPhone:</strong> the master key is protected by a 6-digit passcode you set (wrapped with a key derived via PBKDF2-HMAC-SHA256). You may enable Face ID / Touch ID, in which case the master key is also kept in a this-device-only keychain item protected by your current biometrics; it does not move with iCloud or backups. You may also create a recovery code in advance for resetting a forgotten passcode. <strong>If you have no recovery code set up and biometrics are unavailable, we cannot recover your encrypted data.</strong></li>
+<li><strong>iPhone:</strong> the master key is protected by a random 256-bit unlock key (wrapped with a key derived via PBKDF2-HMAC-SHA256). The App generates this key on first launch with the system's secure random number generator and keeps it in the system keychain, where it can be read only while the phone is unlocked and is not synced via iCloud Keychain; an encrypted computer backup can carry it to a new phone, while the keychain in an unencrypted computer backup or an iCloud Backup can be restored only to the phone it came from. The App uses this key to open automatically; you never set or remember a password. An install created with an earlier version of the App may still be protected by the 6-digit code the App generated at random then, and opens the same way. In Settings, under "Data and Privacy", the "Unlock with Face ID" switch ("Unlock with Touch ID" on devices with Touch ID) is off by default, so the App opens directly and anyone who can unlock this phone can open it; when it is on, the App asks for Face ID or Touch ID before it opens, with the device passcode as a fallback; this check is made by the App before it opens and does not change how the data is encrypted, and you can choose how soon it asks again after you leave the App. An install on which you set a 6-digit App passcode in an earlier version of the App keeps unlocking with that passcode and can create a recovery code in advance; its settings are under "When Opening the App". <strong>If that keychain item is lost on this phone (for example, it does not come back on a new phone), the local encrypted data cannot be opened and we cannot recover it; chats you synced with iCloud can sync back.</strong></li>
 </ul>
 <h2 id="s3">3. Information sent to the model providers you choose</h2>
 <p><strong>Recipients:</strong> the providers you select and for which you have saved a key. Services in this version: OpenRouter, DeepSeek, Kimi, OpenAI and Anthropic. <strong>The services available in your version are those listed under "Add service" in the App.</strong></p>
@@ -75,8 +75,8 @@
 <p><strong>How providers handle this data:</strong> once received, your data is handled under that provider's own privacy policy, terms and your account settings (including retention periods, whether it is used to improve models, and storage location). We cannot control or delete data a provider has received. Please read each provider's policies before use (links at the end of this page). Points directly tied to App settings:</p>
 <ul>
 <li><strong>OpenRouter:</strong> OpenRouter routes requests to upstream model providers. OpenRouter chats in the App default to "Do not store conversations": only routes marked zero data retention (ZDR) that disallow data collection are used, with no fallback to other routes on failure. You can choose "Allow storage, no collection" or "Allow storage and collection" for a run, and the App explains the consequences. Your OpenRouter account privacy settings also affect routing.</li>
-<li><strong>Anthropic:</strong> some models require 30-day data retention under Anthropic's rules; the App marks them "Requires 30-day data retention" in the model picker and on the confirmation sheet.</li>
-<li><strong>OpenAI:</strong> OpenAI requests from the App ask the service not to store response state (<code>store: false</code>); whether OpenAI keeps abuse-monitoring logs is governed by its policy.</li>
+<li><strong>Anthropic:</strong> according to Anthropic, API inputs and outputs are generally deleted from its back end within 30 days (except for the Files API, zero-data-retention agreements, Usage Policy enforcement and legal requirements); for models Anthropic designates as Covered Models, prompts and outputs are kept for 30 days for its safety work, and the App marks those models "Requires 30-day data retention" in the model picker and on the confirmation sheet.</li>
+<li><strong>OpenAI:</strong> OpenAI requests from the App ask the service not to store response state (<code>store: false</code>). According to OpenAI, API data is not used to train its models by default, and abuse-monitoring logs are kept for up to 30 days by default (longer only where the law requires it or to prevent harm).</li>
 <li><strong>Kimi:</strong> data is received by the site your key belongs to and handled under that site's privacy policy (the two sites have different policies; links above under "Recipients" and in section 16). If you enable the Kimi official tool "Cloud memory", Kimi may store content submitted through tool calls. The App has no way to view or delete that memory, and turning the switch off does not delete stored content.</li>
 </ul>
 <h2 id="s4">4. Model catalogs, balance checks and Kimi site identification</h2>
@@ -94,14 +94,14 @@
 <h2 id="s6">6. iCloud sync (optional)</h2>
 <ul>
 <li>Sync is off by default. The App reads and writes sync files only after you choose a folder (usually in iCloud Drive) in sync settings and confirm the connection. With automatic sync on, the App reads and writes that folder automatically, including after the Mac App launches or the iPhone App is unlocked, on returning to the foreground, when the folder's contents change, and when the network returns and offline updates are sent; the system or the file service you chose handles the upload and download.</li>
-<li><strong>Sync files are not encrypted by the App:</strong> sync copies are plain JSON files protected by your iCloud account and system data protection. Without iCloud Advanced Data Protection, they can be viewed directly in the Files app, Finder or iCloud on the web, and your App passcode does not cover them. If you choose a non-iCloud location, protection depends on that file service. The on-device database remains encrypted.</li>
+<li><strong>Sync files are not encrypted by the App:</strong> sync copies are plain JSON files protected by your iCloud account and system data protection. Without iCloud Advanced Data Protection, they can be viewed directly in the Files app, Finder or iCloud on the web, and neither the App's Face ID or Touch ID check nor its on-device encryption covers them. If you choose a non-iCloud location, protection depends on that file service. The on-device database remains encrypted.</li>
 <li>Synced content includes saved chat text, reasoning, system prompts, model information, usage, image thumbnails (attachment file names are replaced with generic names), conversation rename/pin/delete, and ordinary project grouping. Multi-model analyses have a sharing switch that is off by default; when on, their full text is synced.</li>
-<li>Never synced: API keys, passcode and recovery code, unsent drafts, attachment originals, local folder access grants and absolute paths.</li>
+<li>Never synced: API keys, the code that unlocks local data (including a passcode and recovery code set in an earlier version), unsent drafts, attachment originals, local folder access grants and absolute paths.</li>
 <li>If your text itself contains keys or other sensitive content, the App does not detect or redact it; it is written out with enabled sync.</li>
 </ul>
 <h2 id="s7">7. Device backups and migration</h2>
 <ul>
-<li>iPhone device backups (iCloud Backup or computer backups) may contain the App's encrypted database; the keychain item used for Face ID is this-device-only and is not backed up. After moving to a new device or restoring from backup, unlock with your passcode or recovery code.</li>
+<li>iPhone device backups (iCloud Backup or computer backups) may contain the App's encrypted database. The keychain item used to open it moves with encrypted computer backups, so restoring one to a new phone usually opens as before; the keychain in an unencrypted computer backup or an iCloud Backup can be restored only to the phone it came from, so restoring one of those to another phone does not bring the item along. Then the local encrypted data cannot be opened; the lock screen says so, and deleting and reinstalling the App starts again. Chats you synced with iCloud can sync back.</li>
 <li>On first launch, the Mac App can import an encrypted archive exported from an earlier version of the App; import happens on device and the archive contains no API keys or folder access.</li>
 </ul>
 <h2 id="s8">8. System permissions</h2>
@@ -110,7 +110,7 @@
 <li><strong>Files:</strong> only attachments and the sync folder you pick through system pickers.</li>
 <li><strong>Network:</strong> only for the provider requests (including Kimi site identification), source metadata requests and sync file access described above.</li>
 <li><strong>Background processing (iPhone):</strong> used to finish a confirmed generation after you leave the App, not to collect data.</li>
-<li><strong>Clipboard:</strong> copying keys, recovery codes or source links uses the local-only pasteboard (a copied recovery code expires after two minutes).</li>
+<li><strong>Clipboard:</strong> copying keys or source links uses the local-only pasteboard; so does copying a recovery code on an install that set a passcode in an earlier version, and that copy expires after two minutes.</li>
 </ul>
 <h2 id="s9">9. Purchases and information from Apple</h2>
 <p>The App is distributed through the App Store. Full Access is a one-time in-app purchase: payment is handled by Apple, and we receive neither your payment information nor a record of your purchase. Whether the purchase is valid is checked on your device, by the system, with the App Store. Depending on your device settings, Apple may provide developers with aggregated app analytics or crash reports; these are collected and processed by Apple under Apple's privacy policy. We may view those aggregated analytics and crash reports in the developer tools Apple provides, to find and fix problems. Model usage fees are charged separately by the providers you choose under your agreement with them.</p>
@@ -118,14 +118,14 @@
 <p>Because your data stays on your devices and in the sync folder you choose, you control deletion:</p>
 <ul>
 <li><strong>Chats and analyses:</strong> delete a conversation or clear all local history in Manage history; delete multi-model analyses created on this device in analysis history; read-only analyses shared by another device cannot be deleted on this device: delete them on the source device while analysis sharing is on, and the next sync carries the deletion to your devices. Deleting an ordinary project removes only the grouping; chats remain.</li>
-<li><strong>API keys:</strong> delete each one under API keys; the OpenRouter management key is deleted separately. Deleting or replacing a Kimi key discards the in-memory site identification.</li>
+<li><strong>API keys:</strong> delete each one under API keys (iPhone: on each service's page under Settings → Model services); the OpenRouter management key is deleted separately. Deleting or replacing a Kimi key discards the in-memory site identification.</li>
 <li><strong>Consent records:</strong> withdraw per provider in Settings; withdrawing deletes that provider's record.</li>
 <li><strong>Sync copies:</strong> deletion of shared records propagates only after a sync completes; files in the sync folder are yours to manage in the Files app or Finder; deleting the sync folder does not delete copies each device has already received. To keep offline devices from restoring deleted content, sync copies keep deletion markers (including project names).</li>
 <li><strong>Deleting the App:</strong> removes its app data; whether system keychain items and the Mac app container are also removed depends on system behavior.</li>
 <li><strong>Data already received by providers:</strong> handled under each provider's policy; contact the provider or use its console when needed (e.g. Kimi remote files, Kimi cloud memory). Kimi remote file deletions go only to the upload site; records of the other site are kept until you switch back to a key of that site, or you can handle them in that site's console.</li>
 </ul>
 <h2 id="s11">11. Security</h2>
-<p>We use the measures described above: on-device encryption, key isolation, decrypting a key only when it is needed under the rules above and, for provider requests, redirect rejection and key-echo blocking. No system is perfectly secure; please protect your device, passcode, recovery code and iCloud account.</p>
+<p>We use the measures described above: on-device encryption, key isolation, decrypting a key only when it is needed under the rules above and, for provider requests, redirect rejection and key-echo blocking. No system is perfectly secure; please protect your device and iCloud account.</p>
 <h2 id="s12">12. Children</h2>
 <p>The App is not directed to children, and we do not knowingly collect personal information from anyone. Providers may set their own age requirements; please check their terms.</p>
 <h2 id="s13">13. Your rights</h2>
@@ -135,14 +135,14 @@
 <h2 id="s15">15. Contact</h2>
 <p>The App's developer (the seller shown on its App Store page)　Email: <a href="mailto:crossquillsupport.datebook278@passinbox.com">crossquillsupport.datebook278@passinbox.com</a>　Support: <a href="https://jingjc.github.io/crossquill-support/support/">https://jingjc.github.io/crossquill-support/support/</a></p>
 <p>This policy page and the support page are static pages hosted on GitHub Pages. The pages contain no analytics, cookies or third-party scripts; when you visit them, the host, GitHub, logs visitors' IP addresses for security purposes (see the GitHub Privacy Statement: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a> ). The App does not open these pages unless you tap its "Privacy policy" or "Support" link.</p>
-<p>If you email us, we receive your email address and whatever you choose to include, used only to answer you. The feedback/report item in an answer's menu only drafts an email; the draft does not include the answer text by default, and you decide what to add and whether to send it. The App never sends it for you. Please do not send API keys, recovery codes or chat content you do not want us to see.</p>
+<p>If you email us, we receive your email address and whatever you choose to include, used only to answer you. The feedback/report item in an answer's menu only drafts an email; the draft does not include the answer text by default, and you decide what to add and whether to send it. The App never sends it for you. Please do not send API keys or chat content you do not want us to see.</p>
 <h2 id="s16">16. Provider privacy policies</h2>
 <ul>
 <li>OpenRouter: <a href="https://openrouter.ai/privacy">https://openrouter.ai/privacy</a></li>
 <li>DeepSeek: <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html</a></li>
 <li>Kimi open platform, international site: <a href="https://platform.kimi.ai/docs/agreement/userprivacy">https://platform.kimi.ai/docs/agreement/userprivacy</a></li>
 <li>Kimi open platform, China site: <a href="https://platform.kimi.com/docs/agreement/userprivacy">https://platform.kimi.com/docs/agreement/userprivacy</a></li>
-<li>OpenAI: <a href="https://openai.com/enterprise-privacy/">https://openai.com/enterprise-privacy/</a></li>
+<li>OpenAI: <a href="https://openai.com/enterprise-privacy/">https://openai.com/enterprise-privacy/</a> (API data controls: <a href="https://developers.openai.com/api/docs/guides/your-data">https://developers.openai.com/api/docs/guides/your-data</a>)</li>
 <li>Anthropic: <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data</a></li>
 <li>Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
 </ul>

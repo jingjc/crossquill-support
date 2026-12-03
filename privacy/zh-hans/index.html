@@ -12,7 +12,7 @@
 <main>
 <h1>CrossQuill 隐私政策</h1>
 <p class="meta">本页另有英文版；中英文不一致时，以英文版为准。</p>
-<p class="meta">生效日期：2026-11-16　最近更新：2026-11-16</p>
+<p class="meta">生效日期：2026-12-03　最近更新：2026-12-03</p>
 <p>本政策说明 本应用的开发者（App Store 商品页显示的卖家）（下称“我们”）提供的“CrossQuill”Mac 与 iPhone 应用（下称“本应用”）如何处理您的信息。本应用是一个客户端：您使用自己的 API 密钥，从您的设备直接连接您选择的 AI 模型服务商。<strong>我们不运营任何接收您聊天内容、密钥或使用数据的服务器。</strong></p>
 <nav class="card toc"><ul>
 <li><a href="#s1">1. 我们不收集的信息</a></li>
@@ -52,7 +52,7 @@
 <p><strong>数据库主密钥：</strong></p>
 <ul>
 <li><strong>Mac：</strong> 随机生成的 256 位主密钥由 macOS 系统钥匙串保管。该钥匙串条目不参与 iCloud 钥匙串同步，读取时不弹出认证框；钥匙串不可用时应用停止打开数据，不会降级为明文，也不会改用新密钥或重建已有数据库。Mac 版不设应用密码，日常访问依赖您当前的 macOS 登录会话。</li>
-<li><strong>iPhone：</strong> 主密钥由您设置的 6 位锁定码保护（PBKDF2-HMAC-SHA256 派生的密钥加密封装）。您可以选择启用面容 ID／触控 ID：此时主密钥另存于仅限本设备、受当前生物识别保护的系统钥匙串项中，不随 iCloud 或备份迁移。您还可以预先生成恢复码，用于忘记锁定码时重新设置。<strong>若既没有预先启用的恢复码、生物识别也不可用，我们无法帮您恢复加密数据。</strong></li>
+<li><strong>iPhone：</strong> 主密钥由一把随机生成的 256 位解锁密钥保护（经 PBKDF2-HMAC-SHA256 派生的密钥加密封装）。这把密钥由应用在首次启动时用系统的安全随机数生成，存入系统钥匙串：只在手机解锁时可读，不参与 iCloud 钥匙串同步；加密的电脑备份可以把它带到新手机，未加密的电脑备份和 iCloud 云备份里的钥匙串只能恢复到原来那台手机。打开应用时自动使用这把密钥，您无需设置或记住任何密码。用较早版本的本应用建立的安装，可能仍由应用当时随机生成的 6 位码保护，打开方式相同。设置里“数据与隐私”一组有“使用面容 ID 解锁”开关（使用触控 ID 的机型显示为“使用触控 ID 解锁”）：默认关闭，即直接打开，任何能解锁这台手机的人都能打开本应用；打开后，每次打开本应用前先通过面容／指纹验证，验证不了时可用设备密码；这项验证由本应用在打开前进行，不改变数据的加密方式，还可以选择离开应用多久后再次验证。在早期版本中自己设过 6 位锁定码的安装，仍用该锁定码解锁，也可以预先生成恢复码，相关设置在“打开应用时”页。<strong>若这台手机上的钥匙串项丢失（例如换新手机时没有带回），本机加密数据将无法打开，我们也无法帮您恢复；开启过 iCloud 同步的聊天可以重新同步回来。</strong></li>
 </ul>
 <h2 id="s3">3. 发送给您选择的模型服务商的信息</h2>
 <p><strong>接收方：</strong> 您在应用中选择并已保存密钥的服务商。本版本提供的服务：OpenRouter、DeepSeek、Kimi、OpenAI、Anthropic。<strong>您的版本实际提供哪些服务，以应用内“添加服务”列表为准。</strong></p>
@@ -76,8 +76,8 @@
 <p><strong>服务商如何处理这些数据：</strong> 数据到达服务商后，由该服务商依据其自己的隐私政策、服务条款和您的账户设置处理（包括保留期限、是否用于改进模型、存储位置等），我们无法控制或删除服务商已收到的数据。请在使用前阅读各服务商的政策（链接见本页末）。以下几点与本应用的设置直接相关：</p>
 <ul>
 <li><strong>OpenRouter：</strong> OpenRouter 会把请求路由给上游模型服务商。本应用的 OpenRouter 对话默认使用“不保存对话”档：只选择标记为零数据保留（ZDR）、且不允许数据收集的运行渠道，失败时不改走其他渠道。您可以在当次运行中主动改为“允许保存，不允许收集”或“允许保存和收集”，界面会说明相应后果。您的 OpenRouter 账户隐私设置也会影响路由。</li>
-<li><strong>Anthropic：</strong> 部分型号按 Anthropic 的规定要求开启 30 天数据保留；应用在型号选择和发送确认中标注“要求 30 天数据保留”。</li>
-<li><strong>OpenAI：</strong> 本应用发出的 OpenAI 请求要求服务端不保存响应状态（<code>store: false</code>）；OpenAI 是否仍保留滥用监控日志等，以其政策为准。</li>
+<li><strong>Anthropic：</strong> 按 Anthropic 的说明，API 的输入和输出一般在 30 天内从其后端删除（Files API、零数据保留协议、违反使用政策的调查和法律要求除外）；Anthropic 指定的部分型号（Covered Models）的提示与输出保留 30 天用于其安全工作，应用在型号选择和发送确认中对这类型号标注“要求 30 天数据保留”。</li>
+<li><strong>OpenAI：</strong> 本应用发出的 OpenAI 请求要求服务端不保存响应状态（<code>store: false</code>）。按 OpenAI 的说明，API 数据默认不用于训练模型，滥用监控日志默认最多保留 30 天（法律要求或为防止损害而需更长时除外）。</li>
 <li><strong>Kimi：</strong> 数据由您密钥所属站点接收，按该站点的隐私政策处理（两个站点的政策不同，链接见上文“接收方”及第 16 节）。若您在 Kimi 官方工具中启用“云端记忆”，Kimi 可能保存工具调用中提交的内容；本应用没有该记忆的查看或删除入口，关闭开关也不会删除已保存内容。</li>
 </ul>
 <h2 id="s4">4. 模型目录、余额查询与 Kimi 站点识别</h2>
@@ -95,14 +95,14 @@
 <h2 id="s6">6. iCloud 同步（可选）</h2>
 <ul>
 <li>同步默认不开启。只有您在同步设置中选择一个文件夹（通常位于 iCloud 云盘）并确认连接后，应用才会在该文件夹中读写同步文件。开启自动同步后，应用会自动读写该文件夹，包括 Mac 启动或 iPhone 解锁后、回到前台时、文件夹内容变化时，以及网络恢复后补传离线更新时；文件的上传和下载由系统或您选择的文件服务负责。</li>
-<li><strong>同步文件不是本应用加密的：</strong> 同步副本是普通 JSON 文件，由您的 iCloud 账户及系统数据保护机制保护。未开启 iCloud 高级数据保护时，可以在“文件”App、访达或网页版 iCloud 中直接查看；本机锁定码不覆盖这些副本。若您选择非 iCloud 的位置，保护取决于该文件服务。本机数据库仍保持加密。</li>
+<li><strong>同步文件不是本应用加密的：</strong> 同步副本是普通 JSON 文件，由您的 iCloud 账户及系统数据保护机制保护。未开启 iCloud 高级数据保护时，可以在“文件”App、访达或网页版 iCloud 中直接查看；打开应用前的面容／指纹验证和本机加密都不覆盖这些副本。若您选择非 iCloud 的位置，保护取决于该文件服务。本机数据库仍保持加密。</li>
 <li>同步内容包括已保存的聊天原文、思考过程、系统提示词、模型信息、用量、图片缩略预览（附件文件名替换为通用名称）、会话改名／置顶／删除，以及普通项目分类。多模型分析记录有一个默认关闭的共享开关，开启后其原文会随同步携带。</li>
-<li>以下内容不会进入同步：API 密钥、锁定码与恢复码、未发送的草稿、附件原文件、本地目录授权及绝对路径。</li>
+<li>以下内容不会进入同步：API 密钥、本机解锁所用的码（包括早期版本中设置的锁定码与恢复码）、未发送的草稿、附件原文件、本地目录授权及绝对路径。</li>
 <li>原文中如果包含密钥或其他敏感文字，应用不会自动识别或脱敏，会随已开启的同步一起写出。</li>
 </ul>
 <h2 id="s7">7. 设备备份与迁移</h2>
 <ul>
-<li>iPhone 的设备备份（iCloud 云备份或电脑备份）可能包含本应用的加密数据库；面容 ID 使用的钥匙串项仅限本设备，不进入备份。更换设备或从备份恢复后需使用锁定码或恢复码解锁。</li>
+<li>iPhone 的设备备份（iCloud 云备份或电脑备份）可能包含本应用的加密数据库。解锁用的钥匙串项会随加密的电脑备份迁移，用这类备份恢复到新手机后通常可直接打开；未加密的电脑备份和 iCloud 云备份里的钥匙串只能恢复到原来那台手机，用它们恢复到另一台手机时，解锁用的钥匙串项带不过去。带不回时，本机加密数据无法打开，应用会在锁定页说明，删除并重新安装即可重新开始；开启过 iCloud 同步的聊天可以重新同步回来。</li>
 <li>Mac 版首次启动时可以导入由早期版本导出的加密迁移包；导入在本机完成，迁移包不包含 API 密钥和目录授权。</li>
 </ul>
 <h2 id="s8">8. 系统权限</h2>
@@ -111,7 +111,7 @@
 <li><strong>文件访问：</strong> 仅访问您通过系统选择器选择的附件和同步文件夹。</li>
 <li><strong>网络：</strong> 仅用于上文所述的服务商请求（含 Kimi 站点识别）、来源元数据请求和同步文件读写。</li>
 <li><strong>后台处理（iPhone）：</strong> 用于在您离开应用后继续完成已确认的生成请求，不用于收集数据。</li>
-<li><strong>剪贴板：</strong> 复制密钥、恢复码或来源链接时使用仅限本机的剪贴板（恢复码复制在两分钟后过期）。</li>
+<li><strong>剪贴板：</strong> 复制密钥或来源链接时使用仅限本机的剪贴板；在早期版本中设过锁定码的安装复制恢复码时同样如此，复制内容在两分钟后过期。</li>
 </ul>
 <h2 id="s9">9. 购买与 Apple 提供的信息</h2>
 <p>本应用通过 App Store 提供下载；应用内的“完整功能”是一次性购买，付款由 Apple 处理，我们不会收到您的付款信息，也不会收到您的购买记录：购买是否有效由系统在您的设备上向 App Store 查询。Apple 可能根据您在设备上的设置，向开发者提供汇总的应用分析数据或崩溃报告；这些由 Apple 收集和处理，适用 Apple 的隐私政策。我们可能在 Apple 提供的开发者工具中查看这些汇总数据和崩溃报告，用于定位和修复问题。模型调用费用由您选择的服务商按您与其的约定另行收取。</p>
@@ -119,14 +119,14 @@
 <p>由于数据保存在您的设备和您选择的同步文件夹中，删除由您控制：</p>
 <ul>
 <li><strong>聊天与分析：</strong> 在“历史管理”中删除单个会话或清空全部本机历史；本机创建的多模型分析在分析历史中删除；其他设备共享来的只读分析在本机不能删除，要在来源设备开启分析共享时删除，删除随下次同步传到各设备。删除普通项目只移除分类，聊天保留。</li>
-<li><strong>API 密钥：</strong> 在“接口密钥”中逐个删除；OpenRouter 管理密钥单独删除。删除或更换 Kimi 密钥后，内存中的站点识别结果随之作废。</li>
+<li><strong>API 密钥：</strong> 在“接口密钥”中逐个删除（iPhone：在“设置 → 模型服务”里各服务的页面）；OpenRouter 管理密钥单独删除。删除或更换 Kimi 密钥后，内存中的站点识别结果随之作废。</li>
 <li><strong>外发同意记录：</strong> 在设置中逐项撤回；撤回即删除该服务商的同意记录。</li>
 <li><strong>同步副本：</strong> 已共享记录的删除需要完成同步才会传播；同步文件夹中的文件由您在“文件”App 或访达中管理；删除同步文件夹不会删除各设备本机已收到的副本。为防止离线设备恢复已删除内容，同步副本会持续保留删除标记（含项目名称）。</li>
 <li><strong>删除应用：</strong> 删除应用会移除其应用数据；系统钥匙串条目以及 Mac 上的应用容器是否随之移除取决于系统行为。</li>
 <li><strong>服务商已收到的数据：</strong> 按该服务商的政策处理，需要时请直接联系该服务商或在其控制台中管理（例如 Kimi 远端文件、Kimi 云端记忆）。Kimi 远端文件的删除请求只发往上传站点；其他站点的文件记录保留，需换回该站点的密钥后删除，或在该站点控制台中处理。</li>
 </ul>
 <h2 id="s11">11. 安全</h2>
-<p>我们采取了上述本机加密、密钥隔离、按上文规则仅在需要时解密密钥、对服务商请求拒绝重定向和回显密钥的响应等措施。 但任何系统都无法保证绝对安全，请保护好您的设备、锁定码、恢复码和 iCloud 账户。</p>
+<p>我们采取了上述本机加密、密钥隔离、按上文规则仅在需要时解密密钥、对服务商请求拒绝重定向和回显密钥的响应等措施。 但任何系统都无法保证绝对安全，请保护好您的设备和 iCloud 账户。</p>
 <h2 id="s12">12. 儿童</h2>
 <p>本应用不面向儿童，我们不会有意收集任何人的个人信息。各服务商可能对使用者年龄有自己的要求，请查阅其条款。</p>
 <h2 id="s13">13. 您的权利</h2>
@@ -136,14 +136,14 @@
 <h2 id="s15">15. 联系我们</h2>
 <p>本应用的开发者（App Store 商品页显示的卖家）　电子邮件：<a href="mailto:crossquillsupport.datebook278@passinbox.com">crossquillsupport.datebook278@passinbox.com</a>　支持页：<a href="https://jingjc.github.io/crossquill-support/support/zh-hans/">https://jingjc.github.io/crossquill-support/support/zh-hans/</a></p>
 <p>本政策页和支持页是由 GitHub Pages 托管的静态页面，页面本身不含统计、Cookie 或第三方脚本；访问这些页面时，托管方 GitHub 会出于安全目的记录访问者的网络地址，见 GitHub 隐私声明：<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a> 。应用本身不访问这些页面，除非您点按应用内的“隐私政策”或“支持”链接。</p>
-<p>如您通过邮件联系我们，我们会收到您的邮箱地址和您主动提供的内容，仅用于回复您的问题。应用内回答菜单里的“反馈或举报此回答”只生成一封邮件草稿，默认不含回答原文，是否补充内容、是否发送都由您决定；应用不会自动发送。请不要在邮件中发送 API 密钥、恢复码或您不希望我们看到的聊天内容。</p>
+<p>如您通过邮件联系我们，我们会收到您的邮箱地址和您主动提供的内容，仅用于回复您的问题。应用内回答菜单里的“反馈或举报此回答”只生成一封邮件草稿，默认不含回答原文，是否补充内容、是否发送都由您决定；应用不会自动发送。请不要在邮件中发送 API 密钥或您不希望我们看到的聊天内容。</p>
 <h2 id="s16">16. 服务商隐私政策</h2>
 <ul>
 <li>OpenRouter：<a href="https://openrouter.ai/privacy">https://openrouter.ai/privacy</a></li>
 <li>DeepSeek：<a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html</a></li>
 <li>Kimi 开放平台国际站：<a href="https://platform.kimi.ai/docs/agreement/userprivacy">https://platform.kimi.ai/docs/agreement/userprivacy</a></li>
 <li>Kimi 开放平台中国站：<a href="https://platform.kimi.com/docs/agreement/userprivacy">https://platform.kimi.com/docs/agreement/userprivacy</a></li>
-<li>OpenAI：<a href="https://openai.com/enterprise-privacy/">https://openai.com/enterprise-privacy/</a></li>
+<li>OpenAI：<a href="https://openai.com/enterprise-privacy/">https://openai.com/enterprise-privacy/</a>（API 数据控制：<a href="https://developers.openai.com/api/docs/guides/your-data">https://developers.openai.com/api/docs/guides/your-data</a>）</li>
 <li>Anthropic：<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data</a></li>
 <li>Apple：<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
 </ul>
